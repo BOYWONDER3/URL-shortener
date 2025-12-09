@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>URL Shrinker</h1>
+    <form
+      style="margin-bottom: 30px; display: flex; gap: 10px; align-items: center"
+      action="/shortUrls"
+      method="POST"
+    >
+      <label style="font-weight: bolder" for="fullUrl">Full Url</label>
+      <input
+        style="
+          padding-left: 5px;
+          padding-bottom: 10px;
+          padding-top: 10px;
+          outline: none;
+        "
+        required
+        placeholder="URL"
+        type="url"
+        name="fullUrl"
+        id="fullUrl"
+      />
+      <button
+        style="
+          background-color: green;
+          color: antiquewhite;
+          padding: 10px;
+          cursor: pointer;
+          border-radius: 5px;
+        "
+        type="submit"
+      >
+        Shrink Url
+      </button>
+    </form>
+
+    <table style="background-color: antiquewhite; padding: 10px">
+      <thead>
+        <tr>
+          <th>Full URL</th>
+          <th>Short URL</th>
+          <th>Clicks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% shortUrls.forEach(shortUrl => { %>
+        <tr>
+          <td>
+            <a href="<%= shortUrl.full %>"><%= shortUrl.full %></a>
+          </td>
+          <td><a href="<%= shortUrl.short %>"><%= shortUrl.short %></a></td>
+          <td><%= shortUrl.clicks %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </body>
+</html>
